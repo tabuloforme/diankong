@@ -1,0 +1,28 @@
+============================================================
+ 任务3_按键EXTI消抖
+============================================================
+
+【本文件夹里有什么】
+  main.c   本任务的完整代码（含时钟、GPIO、EXIT/定时器初始化，可独立编译）
+
+【怎么用】
+  1. Keil 打开 Task3\MDK-ARM\Task3.uvprojx
+  2. 打开 Core/Src/main.c，Ctrl+A 全选，Delete 清空
+  3. 把本文件夹 main.c 的内容粘进去，Ctrl+S
+  4. F7 编译，F8 下载，按一下蓝板复位键
+
+【CubeMX 配置（和 Task1 一样，不用改）】
+  SYS -> Debug = Serial Wire
+  RCC -> HSE = Crystal/Ceramic Resonator
+  时钟树：8MHz -> PLL x9 -> 72MHz
+  PA5 -> GPIO_Output（推挽、低速、初始低）
+  PA0 -> GPIO_EXTI0（双边沿、Pull-up）
+  NVIC -> 勾选 EXTI line0 interrupt
+  注：任务 2 的 TIM2 已经在代码里初始化，CubeMX 里不用配
+
+【接线】
+  PA5 -> 1kΩ -> LED 长脚(+)；LED 短脚(-) -> GND
+  PA0 -> 按键一端；按键另一端 -> GND
+
+【现象】
+每按一次按键，LED 翻转一次；20ms 内的抖动会被丢弃，不会一次按下翻好几次
