@@ -47,3 +47,6 @@ main_*.c
 **/MDK-ARM/hw3/
 *.bak*
 电控第三次培训/
+
+# 第四次作业
+**/MDK-ARM/hw4/
